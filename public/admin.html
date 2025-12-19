@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>账号管理 - 即梦AI工具</title>
+    <link rel="stylesheet" href="admin.css">
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+</head>
+<body>
+    <div class="admin-container">
+        <header class="admin-header">
+            <h1>即梦账号管理系统</h1>
+            <a href="index.html" class="back-btn">返回主页</a>
+        </header>
+
+        <div class="admin-content">
+            <!-- 账号管理区域 -->
+            <section class="section">
+                <h2>虚拟账号管理</h2>
+                <div class="form-group">
+                    <button id="addAccountBtn" class="btn btn-primary">+ 创建虚拟账号</button>
+                </div>
+                <div class="table-container">
+                    <table id="accountsTable" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>虚拟账号</th>
+                                <th>即梦账号</th>
+                                <th>总积分消耗</th>
+                                <th>使用次数</th>
+                                <th>状态</th>
+                                <th>备注</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="accountsTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 积分记录区域 -->
+            <section class="section">
+                <h2>积分使用记录</h2>
+                <div class="form-group">
+                    <button id="addUsageBtn" class="btn btn-primary">+ 记录积分使用</button>
+                    <select id="filterAccount" class="filter-select">
+                        <option value="">全部账号</option>
+                    </select>
+                </div>
+                <div class="table-container">
+                    <table id="usageTable" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>时间</th>
+                                <th>虚拟账号</th>
+                                <th>即梦账号</th>
+                                <th>积分</th>
+                                <th>说明</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usageTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- 创建/编辑账号模态框 -->
+    <div id="accountModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="accountModalTitle">创建虚拟账号</h2>
+            <form id="accountForm">
+                <input type="hidden" id="accountId">
+                <div class="form-group">
+                    <label>虚拟账号名称 *</label>
+                    <input type="text" id="virtualAccount" required>
+                </div>
+                <div class="form-group">
+                    <label>即梦账号（扫描抖音二维码）</label>
+                    <div class="qr-scan-container">
+                        <input type="text" id="jimengAccount" placeholder="扫描二维码或手动输入">
+                        <button type="button" id="scanQRBtn" class="btn btn-primary btn-small">扫描二维码</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>密码</label>
+                    <input type="password" id="password">
+                </div>
+                <div class="form-group">
+                    <label>备注</label>
+                    <textarea id="notes" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>状态</label>
+                    <select id="status">
+                        <option value="active">启用</option>
+                        <option value="inactive">禁用</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">保存</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeAccountModal()">取消</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 记录积分使用模态框 -->
+    <div id="usageModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>记录积分使用</h2>
+            <form id="usageForm">
+                <div class="form-group">
+                    <label>虚拟账号 *</label>
+                    <select id="usageVirtualAccount" required>
+                        <option value="">请选择...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>积分数量 *</label>
+                    <input type="number" id="usagePoints" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label>即梦账号</label>
+                    <input type="text" id="usageJimengAccount">
+                </div>
+                <div class="form-group">
+                    <label>说明</label>
+                    <textarea id="usageDescription" rows="3"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">保存</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeUsageModal()">取消</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 二维码扫描模态框 -->
+    <div id="qrScanModal" class="modal">
+        <div class="modal-content qr-modal-content">
+            <span class="close">&times;</span>
+            <h2>扫描抖音二维码</h2>
+            <div class="qr-scan-options">
+                <button type="button" id="cameraScanBtn" class="btn btn-primary">使用摄像头扫描</button>
+                <button type="button" id="uploadScanBtn" class="btn btn-primary">上传图片扫描</button>
+            </div>
+            
+            <!-- 摄像头扫描区域 -->
+            <div id="cameraScanArea" style="display: none;">
+                <div id="qr-reader" style="width: 100%; margin: 20px 0;"></div>
+                <button type="button" id="stopCameraBtn" class="btn btn-secondary">停止扫描</button>
+            </div>
+
+            <!-- 上传图片扫描区域 -->
+            <div id="uploadScanArea" style="display: none;">
+                <input type="file" id="qrImageInput" accept="image/*" style="margin: 20px 0;">
+                <div id="qrImagePreview" style="margin: 20px 0; text-align: center;"></div>
+                <button type="button" id="scanImageBtn" class="btn btn-primary">识别二维码</button>
+            </div>
+
+            <!-- 扫描结果 -->
+            <div id="qrResult" style="display: none; margin-top: 20px; padding: 15px; background: #f8f9fa; border-radius: 6px;">
+                <p><strong>扫描结果：</strong></p>
+                <p id="qrResultText"></p>
+                <button type="button" id="useQRResultBtn" class="btn btn-primary">使用此结果</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
