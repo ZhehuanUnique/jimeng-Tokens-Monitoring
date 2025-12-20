@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>即梦AI工具 - 账号管理</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <h1>即梦AI工具</h1>
+            <div class="header-actions">
+                <select id="accountSelector" class="account-selector">
+                    <option value="">选择虚拟账号...</option>
+                </select>
+                <button id="adminBtn" class="admin-btn">管理界面</button>
+                <button id="statsBtn" class="stats-btn">我的积分</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="main-content">
+        <div class="welcome-card">
+            <div class="welcome-icon">🚀</div>
+            <h2>欢迎使用即梦AI工具</h2>
+            <p class="welcome-text">选择虚拟账号后，点击下方按钮在新窗口中打开即梦AI工具</p>
+            
+            <div class="account-info" id="accountInfo" style="display: none;">
+                <div class="info-item">
+                    <span class="info-label">当前账号：</span>
+                    <span class="info-value" id="currentAccount">-</span>
+                </div>
+            </div>
+            
+            <button id="openJimengBtn" class="open-jimeng-btn-large" disabled>
+                <span class="btn-icon">✨</span>
+                <span class="btn-text">打开即梦AI工具</span>
+            </button>
+            
+            <div class="tips-section">
+                <h3>使用说明</h3>
+                <ul class="tips-list">
+                    <li>选择一个虚拟账号后，点击"打开即梦AI工具"按钮</li>
+                    <li>在新窗口中使用即梦AI工具进行创作</li>
+                    <li><strong>推荐安装浏览器扩展</strong>：可实现自动监控积分变化（见下方说明）</li>
+                    <li>扩展会自动检测并记录积分消耗，无需手动操作</li>
+                    <li>所有操作都会记录到对应的虚拟账号下</li>
+                </ul>
+                
+                <div class="extension-tip" style="margin-top: 20px; padding: 15px; background: #e3f2fd; border-radius: 8px; border-left: 4px solid #2196F3;">
+                    <h4 style="margin: 0 0 10px 0; color: #1976D2;">🔌 浏览器扩展 - 自动监控积分</h4>
+                    <p style="margin: 0 0 10px 0; font-size: 14px; color: #555;">
+                        安装浏览器扩展后，可以自动检测并记录积分变化，无需手动记录！
+                    </p>
+                    <p style="margin: 0; font-size: 13px; color: #666;">
+                        <strong>安装步骤：</strong><br>
+                        1. 打开浏览器扩展管理页面（chrome://extensions/ 或 edge://extensions/）<br>
+                        2. 开启"开发者模式"<br>
+                        3. 点击"加载已解压的扩展程序"，选择项目中的 <code>extension</code> 文件夹<br>
+                        4. 安装后，点击扩展图标选择要监控的虚拟账号即可
+                    </p>
+                    <p style="margin: 10px 0 0 0; font-size: 12px; color: #999;">
+                        📖 详细说明请查看：<code>extension/安装说明.md</code>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="statsModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>积分使用情况</h2>
+            <div id="statsContent"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

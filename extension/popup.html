@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            width: 320px;
+            padding: 20px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            margin: 0;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .header h2 {
+            margin: 0;
+            color: #333;
+            font-size: 18px;
+        }
+        .account-select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+        .status {
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            font-size: 13px;
+        }
+        .status.active {
+            background: #d4edda;
+            color: #155724;
+        }
+        .status.inactive {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        .info {
+            font-size: 12px;
+            color: #666;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        button:hover {
+            background: #5568d3;
+        }
+        .loading {
+            text-align: center;
+            color: #999;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h2>即梦积分监控</h2>
+    </div>
+    
+    <div id="loading" class="loading">加载中...</div>
+    
+    <div id="content" style="display: none;">
+        <select id="accountSelect" class="account-select">
+            <option value="">请选择虚拟账号...</option>
+        </select>
+        
+        <div id="status" class="status inactive" style="display: none;">
+            未选择账号
+        </div>
+        
+        <button id="openAdminBtn">打开管理界面</button>
+        
+        <div class="info">
+            <p>💡 选择账号后，扩展会自动监控即梦网站的积分变化</p>
+        </div>
+    </div>
+    
+    <script src="popup.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>账号管理 - 即梦AI工具</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <div class="admin-container">
+        <header class="admin-header">
+            <h1>即梦账号管理系统</h1>
+            <a href="index.html" class="back-btn">返回主页</a>
+        </header>
+
+        <div class="admin-content">
+            <!-- 账号管理区域 -->
+            <section class="section">
+                <h2>虚拟账号管理</h2>
+                <div class="form-group">
+                    <button id="addAccountBtn" class="btn btn-primary">+ 创建虚拟账号</button>
+                </div>
+                <div class="table-container">
+                    <table id="accountsTable" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>虚拟账号</th>
+                                <th>即梦账号</th>
+                                <th>总积分消耗</th>
+                                <th>使用次数</th>
+                                <th>状态</th>
+                                <th>备注</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="accountsTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 积分记录区域 -->
+            <section class="section">
+                <h2>积分使用记录</h2>
+                <div class="form-group">
+                    <button id="addUsageBtn" class="btn btn-primary">+ 记录积分使用</button>
+                    <select id="filterAccount" class="filter-select">
+                        <option value="">全部账号</option>
+                    </select>
+                </div>
+                <div class="table-container">
+                    <table id="usageTable" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>时间</th>
+                                <th>虚拟账号</th>
+                                <th>即梦账号</th>
+                                <th>积分</th>
+                                <th>说明</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usageTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- 创建/编辑账号模态框 -->
+    <div id="accountModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="accountModalTitle">创建虚拟账号</h2>
+            <form id="accountForm">
+                <input type="hidden" id="accountId">
+                <div class="form-group">
+                    <label>虚拟账号名称 *</label>
+                    <input type="text" id="virtualAccount" required>
+                </div>
+                <div class="form-group">
+                    <label>即梦账号</label>
+                    <a href="https://open.douyin.com/platform/oauth/pc/auth?client_key=aw97st49sighch6k&response_type=code&scope=user_info&state=57bed6413gAToVCgoVPZIGQ3ZWQ2MzMxN2ZjMjcxODRlYzg2MmI1NzRlOTAyNDNloU7ZOGh0dHBzOi8vamltZW5nLmppYW55aW5nLmNvbS9haS10b29sL3RoaXJkLXBhcnR5LWNhbGxiYWNroVYBoUkAoUQAoUHSAAfWn6FNAKFIs2ppbWVuZy5qaWFueWluZy5jb22hUgKiUEzROl6mQUNUSU9OoKFM2ShodHRwczovL2ppbWVuZy5qaWFueWluZy5jb20vYWktdG9vbC9ob21loVTZIDIzMzIwYTQ1ODgwYWRhOTA0ODgwYTRjM2JjMjMyN2RjoVcAoUYAolNBAKFVwqJNTMI%3D&redirect_uri=https%3A%2F%2Fjimeng.jianying.com%2Fpassport%2Fweb%2Fweb_login_success" target="_blank" class="jimeng-login-link">前往登录</a>
+                </div>
+                <div class="form-group">
+                    <label>备注</label>
+                    <textarea id="notes" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>状态</label>
+                    <select id="status">
+                        <option value="active">启用</option>
+                        <option value="inactive">禁用</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">保存</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeAccountModal()">取消</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 记录积分使用模态框 -->
+    <div id="usageModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>记录积分使用</h2>
+            <form id="usageForm">
+                <div class="form-group">
+                    <label>虚拟账号 *</label>
+                    <select id="usageVirtualAccount" required>
+                        <option value="">请选择...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>积分数量 *</label>
+                    <input type="number" id="usagePoints" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label>即梦账号</label>
+                    <input type="text" id="usageJimengAccount">
+                </div>
+                <div class="form-group">
+                    <label>说明</label>
+                    <textarea id="usageDescription" rows="3"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">保存</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeUsageModal()">取消</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <script src="admin.js"></script>
+</body>
+</html>
